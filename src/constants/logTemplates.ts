@@ -30,6 +30,7 @@ export const LOG_TEMPLATES = {
   LEADERBOARD_SAVE: 'Leaderboard save',
   LEADERBOARD_READ: 'Leaderboard read',
   LEADERBOARD_ADD: 'Leaderboard add {name} score={score}',
+  LEADERBOARD_SKIP_DUPLICATE: 'Leaderboard skip duplicate sessionId={sessionId}',
   ROUTE_ENTER: 'Route enter {path}',
   ERROR_BOUNDARY: 'Error {message}',
   CANVAS_READY: 'Canvas ready',

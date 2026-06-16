@@ -1,14 +1,21 @@
-import { messages } from '../../constants/messages';                   
-import { getLeaderboard } from '../../utils/saveManager';
+import { useEffect } from 'react';                    
+import { messages } from '../../constants/messages';
+import { useLeaderboardStore } from '../../stores/leaderboardStore';
 
 export function LeaderboardPanel() {
-  const rows = getLeaderboard();
+  const entries = useLeaderboardStore((s) => s.entries);
+  const refresh = useLeaderboardStore((s) => s.refresh);
+
+  useEffect(() => {
+    refresh();
+  }, [refresh]);
+
   return (
     <div className="panel">
       <strong>排行榜</strong>
-      {rows.length ? (
-        rows.map((r, i) => (
-          <p key={`${r.name}-${r.date}`}>
+      {entries.length ? (
+        entries.map((r, i) => (
+          <p key={`${r.sessionId}-${i}`}>
             {i + 1}. {r.name} {r.score}
           </p>
         ))

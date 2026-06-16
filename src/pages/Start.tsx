@@ -5,6 +5,7 @@ import { LeaderboardPanel } from '../components/common/LeaderboardPanel';
 import { useGameStore } from '../stores/gameStore';
 import { usePlayerStore } from '../stores/playerStore';
 import { useDungeonStore } from '../stores/dungeonStore';
+import { useLeaderboardStore } from '../stores/leaderboardStore';
 import { messages } from '../constants/messages';
 import { hasSave, loadGame, type GameSave } from '../utils/saveManager';
 
@@ -14,16 +15,17 @@ export function Start() {
   const nav = useNavigate();
   const start = useGameStore((s) => s.start);
   const continueGame = useGameStore((s) => s.continueGame);
-  const setScore = useGameStore((s) => s.setScore);
   const setPlayer = usePlayerStore((s) => s.setName);
   const loadPlayerFromSave = usePlayerStore((s) => s.loadFromSave);
   const resetPlayer = usePlayerStore((s) => s.reset);
   const loadDungeonFromSave = useDungeonStore((s) => s.loadFromSave);
   const resetDungeon = useDungeonStore((s) => s.reset);
+  const refreshLeaderboard = useLeaderboardStore((s) => s.refresh);
 
   useEffect(() => {
     setHasExistingSave(hasSave());
-  }, []);
+    refreshLeaderboard();
+  }, [refreshLeaderboard]);
 
   const handleStartNew = () => {
     resetPlayer();
@@ -39,8 +41,7 @@ export function Start() {
 
     loadPlayerFromSave(save.player);
     loadDungeonFromSave(save.dungeon, save.bugs);
-    setScore(save.score);
-    continueGame();
+    continueGame(save.sessionId, save.score, save.tick);
     nav('/game');
   };
 
